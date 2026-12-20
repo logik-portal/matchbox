@@ -1,0 +1,192 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="False" TimelineUseBack="False" MatteProvider="True" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2016.0.0" LimitInputsToTexture="True" Version="1" Description="Film edge overlay with bleeding options. Questions at hello@andrearevalo.com" Name="AX_FilmEdge">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Index="0" NoInput="Error" Tooltip="Image to place in the film gate" DisplayName="Front" InputColor="67, 77, 83" Mipmaps="True" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR_MIPMAP_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Row="0" Col="0" Page="0" Tooltip="Preset looks. Custom = sliders only. Presets set colours, perfs and print, and scale the sliders on top." DisplayName="Look" Type="int" ValueType="Popup" Name="look">
+         <PopupEntry Title="Custom" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Cut Strip - Lightbox" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Glowing Gate" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="11" Min="0" Default="0" Inc="1" Row="1" Col="0" Page="0" Tooltip="Film gauge / gate. All dimensions are real millimetres (SMPTE / ISO)." DisplayName="Film Format" Type="int" ValueType="Popup" Name="format">
+         <PopupEntry Title="35mm Still 36x24" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="35mm Over Sprockets" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="35mm 4-Perf S35 Neg" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="35mm Academy Print" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="16mm" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="Super 16" Value="5">
+         </PopupEntry>
+         <PopupEntry Title="Super 8" Value="6">
+         </PopupEntry>
+         <PopupEntry Title="120  6x4.5" Value="7">
+         </PopupEntry>
+         <PopupEntry Title="120  6x6" Value="8">
+         </PopupEntry>
+         <PopupEntry Title="120  6x7" Value="9">
+         </PopupEntry>
+         <PopupEntry Title="4x5 Sheet Film" Value="10">
+         </PopupEntry>
+         <PopupEntry Title="35mm Slide Mount" Value="11">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="4" Min="0" Default="0" Inc="1" Row="2" Col="0" Page="0" Tooltip="Scan = inverted positive. Raw = the negative itself on a lightbox. Slide / Print = reversal or release print." DisplayName="Process" Type="int" ValueType="Popup" Name="process">
+         <PopupEntry Title="Colour Neg Scan" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="B/W Neg Scan" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Slide / Print" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Colour Neg Raw" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="B/W Neg Raw" Value="4">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Row="3" Col="0" Page="0" Tooltip="Auto: stills/120 run horizontally, motion picture runs vertically." DisplayName="Strip" Type="int" ValueType="Popup" Name="orientation">
+         <PopupEntry Title="Auto" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Horizontal" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Vertical" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="1" Inc="1" Row="4" Col="0" Page="0" Tooltip="What the adjacent frames on the strip contain." DisplayName="Neighbour Frames" Type="int" ValueType="Popup" Name="neighbours">
+         <PopupEntry Title="Unexposed" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Repeat Image" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Repeat Mirrored" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="40.0" Min="0.1" Default="1.0" Inc="0.01" Row="0" Col="1" Page="0" Tooltip="Scale of the film. 1 = frame plus rebate fills the output." DisplayName="Zoom" Type="float" Name="zoom">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="-4.0" Default="0.0" Inc="0.01" Row="1" Col="1" Page="0" Tooltip="Move the film horizontally." DisplayName="Pan X" Type="float" Name="panX">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="-4.0" Default="0.0" Inc="0.01" Row="2" Col="1" Page="0" Tooltip="Move the film vertically." DisplayName="Pan Y" Type="float" Name="panY">
+      </Uniform>
+      <Uniform ResDependent="None" Max="20.0" Min="-20.0" Default="0.0" Inc="0.01" Row="3" Col="1" Page="0" Tooltip="Slide the strip along its length, in frames." DisplayName="Scroll Frames" Type="float" Name="scroll">
+      </Uniform>
+      <Uniform ResDependent="None" Max="15.0" Min="-15.0" Default="0.0" Inc="0.01" Row="4" Col="1" Page="0" Tooltip="Rotation of the film (degrees)." DisplayName="Tilt" Type="float" Name="tilt">
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Row="0" Col="2" Page="0" Tooltip="How the Front image fills the gate." DisplayName="Image Fit" Type="int" ValueType="Popup" Name="fitMode">
+         <PopupEntry Title="Fill" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Fit" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Stretch" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="5.0" Min="0.1" Default="1.0" Inc="0.001" Row="1" Col="2" Page="0" Tooltip="Scale of the image inside the gate." DisplayName="Image Scale" Type="float" Name="imgScale">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-2.0" Default="0.0" Inc="0.001" Row="2" Col="2" Page="0" Tooltip="Offset of the image inside the gate." DisplayName="Image X" Type="float" Name="imgX">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-2.0" Default="0.0" Inc="0.001" Row="3" Col="2" Page="0" Tooltip="Offset of the image inside the gate." DisplayName="Image Y" Type="float" Name="imgY">
+      </Uniform>
+      <Uniform ResDependent="None" Max="5.0" Min="0.0" Default="0.0" Inc="0.001" Row="4" Col="2" Page="0" Tooltip="Aspect of the Front clip. 0 = same as the output." DisplayName="Image Aspect" Type="float" Name="imgAspect">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="-4.0" Default="0.0" Inc="0.01" Row="0" Col="3" Page="0" Tooltip="Exposure of the image in stops." DisplayName="Exposure" Type="float" Name="exposure">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="0.0" Default="0.0" Inc="0.01" Row="1" Col="3" Page="0" Tooltip="Light blooming from the image and perforations into the rebate." DisplayName="Glow" Type="float" Name="gateGlow">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="0.0" Inc="0.01" Row="2" Col="3" Page="0" Tooltip="Fogging from a light leak at the film edge." DisplayName="Light Leak" Type="float" Name="leakAmt">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="-3.0" Default="0.5" Inc="0.01" Row="3" Col="3" Page="0" Tooltip="Where along the strip the leak enters (in frames)." DisplayName="Leak Position" Type="float" Name="leakPos">
+      </Uniform>
+      <Uniform Default="False" Row="4" Col="3" Page="0" Tooltip="Animate grain, dust, gate weave and flicker over time." DisplayName="Animate" Type="bool" Name="animate">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="1.0" Inc="0.01" Row="0" Col="0" Page="1" Tooltip="Coloured dye-layer burn at the gate edge (white &gt; yellow &gt; orange &gt; red &gt; black). Higher = wider band." DisplayName="Edge Burn" Type="float" Name="edgeBurn">
+      </Uniform>
+      <Uniform ResDependent="None" Max="5.0" Min="0.0" Default="1.0" Inc="0.01" Row="1" Col="0" Page="1" Tooltip="Irregular, fibrous gate edge." DisplayName="Edge Roughness" Type="float" Name="edgeRough">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="0.0" Default="0.35" Inc="0.01" Row="2" Col="0" Page="1" Tooltip="Focus of the gate edge." DisplayName="Edge Softness" Type="float" Name="edgeSoft">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.0" Default="1.0" Inc="0.01" Row="3" Col="0" Page="1" Tooltip="Darkening and saturation build-up toward the gate." DisplayName="Vignette" Type="float" Name="vignette">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="1.0" Inc="0.01" Row="4" Col="0" Page="1" Tooltip="Highlights break past the gate edge, plus halation glow." DisplayName="Highlight Bleed" Type="float" Name="bleed">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.35" Inc="0.01" Row="0" Col="1" Page="1" Tooltip="Dust and grime on the film." DisplayName="Dust" Type="float" Name="dust">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.35" Inc="0.01" Row="1" Col="1" Page="1" Tooltip="Hairs and fibres on the film." DisplayName="Hairs" Type="float" Name="hair">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.2" Inc="0.01" Row="2" Col="1" Page="1" Tooltip="Lengthwise scratches." DisplayName="Scratches" Type="float" Name="scratch">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.0" Default="0.35" Inc="0.01" Row="3" Col="1" Page="1" Tooltip="Film grain (physical size: small formats show more)." DisplayName="Grain" Type="float" Name="grain">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="0.2" Default="1.0" Inc="0.01" Row="4" Col="1" Page="1" Tooltip="Grain clump size." DisplayName="Grain Size" Type="float" Name="grainSize">
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="2" Page="1" Tooltip="Stock name, speed, frame numbers and barcodes on the rebate." DisplayName="Edge Print" Type="bool" Name="showPrint">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.0" Default="0.9" Inc="0.01" Row="1" Col="2" Page="1" Tooltip="Density of the edge print." DisplayName="Print Brightness" Type="float" Name="printBright">
+      </Uniform>
+      <Uniform Max="7" Min="0" Default="4" Inc="1" Row="2" Col="2" Page="1" Tooltip="Speed number printed on the rebate." DisplayName="Print ISO" Type="int" ValueType="Popup" Name="isoSel">
+         <PopupEntry Title="50" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="100" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="160" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="200" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="400" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="800" Value="5">
+         </PopupEntry>
+         <PopupEntry Title="1600" Value="6">
+         </PopupEntry>
+         <PopupEntry Title="3200" Value="7">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="99" Min="0" Default="24" Inc="1" Row="3" Col="2" Page="1" Tooltip="Frame number on the edge / slide mount." DisplayName="Frame Number" Type="int" Name="frameNum">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.0" Default="1.0" Inc="1.0" Row="4" Col="2" Page="1" Tooltip="Random seed for gate shape, dirt and print." DisplayName="Seed" Type="float" Name="seed">
+      </Uniform>
+      <Uniform Row="0" Col="3" Page="1" Tooltip="Scanner / lightbox colour around the film." DisplayName="Background" Type="vec3" ValueType="Colour" Name="bgColour">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="0.0">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="0.0">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="0.0">
+         </SubUniform>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Row="1" Col="3" Page="1" Tooltip="What shows through the sprocket holes." DisplayName="Perforations" Type="int" ValueType="Popup" Name="perfFill">
+         <PopupEntry Title="Black (Scanner)" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Light (Lightbox)" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Background" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Default="False" Row="3" Col="3" Page="1" Tooltip="Monochromatic grain (same grain in R, G and B)." DisplayName="Mono Grain" Type="bool" Name="monoGrain">
+      </Uniform>
+      <Uniform Default="False" Row="4" Col="3" Page="1" Tooltip="Matte output = film edge (rebate, print, slide mount). Invert to get the image area, perforations and background." DisplayName="Invert Alpha" Type="bool" Name="invertAlpha">
+      </Uniform>
+      <Uniform Default="False" Row="2" Col="3" Page="1" Tooltip="Cut the strip down to one frame, cutting through the perforations." DisplayName="Cut Single Frame" Type="bool" Name="cutFrame">
+      </Uniform>
+   </Shader>
+   <Page Name="Film" Page="0">
+      <Col Name="Film" Col="0" Page="0">
+      </Col>
+      <Col Name="Framing" Col="1" Page="0">
+      </Col>
+      <Col Name="Image" Col="2" Page="0">
+      </Col>
+      <Col Name="Light" Col="3" Page="0">
+      </Col>
+   </Page>
+   <Page Name="Edge + Dirt" Page="1">
+      <Col Name="Edge" Col="0" Page="1">
+      </Col>
+      <Col Name="Dirt" Col="1" Page="1">
+      </Col>
+      <Col Name="Print" Col="2" Page="1">
+      </Col>
+      <Col Name="Scan + Matte" Col="3" Page="1">
+      </Col>
+   </Page>
+</ShaderNodePreset>

@@ -1,0 +1,64 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="False" TimelineUseBack="False" MatteProvider="True" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2025.0" LimitInputsToTexture="True" Version="6" Description="Mimics a steamy glass. Works best with a real steam on glass element. Questions at hello@andrearevalo.com" Name="AX_SteamyGlass">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Index="0" NoInput="Error" InputType="Front" DisplayName="Front" Tooltip="" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="front"></Uniform>
+      <Uniform Index="1" NoInput="White" InputType="Matte" DisplayName="Matte" Tooltip="Where the frost is applied. Leave empty to frost the whole frame." GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="matte"></Uniform>
+      <Uniform Name="blur1" DisplayName="Pre Blur" Type="float" Default="6.0" Min="0.0" Max="200.0" Inc="0.1" ResDependent="None" Tooltip="Gaussian blur before the glass texture" Row="0" Col="0" Page="0"></Uniform>
+      <Uniform Name="matteDrivesBlur" DisplayName="Matte Drives Blur" Type="bool" Default="True" Tooltip="Scale blur and texture by the matte (variable blur)" Row="1" Col="0" Page="0"></Uniform>
+      <Uniform Name="invertMatte" DisplayName="Invert Matte" Type="bool" Default="False" Tooltip="" Row="3" Col="2" Page="0"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="2">
+      <Uniform Index="2" NoInput="Error" DisplayName="" Tooltip="" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="adsk_results_pass1"></Uniform>
+      <Uniform Index="1" NoInput="White" InputType="Matte" DisplayName="Matte" Tooltip="Where the frost is applied. Leave empty to frost the whole frame." GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="matte"></Uniform>
+      <Uniform Name="diffuseAmount" DisplayName="Diffuse" Type="float" Default="12.0" Min="0.0" Max="200.0" Inc="0.1" ResDependent="None" Tooltip="Scatter radius in pixels" Row="0" Col="1" Page="0"></Uniform>
+      <Uniform Name="grainSize" DisplayName="Grain Size" Type="float" Default="1.0" Min="1.0" Max="50.0" Inc="0.1" ResDependent="None" Tooltip="Size of each scatter cell in pixels" Row="1" Col="1" Page="0"></Uniform>
+      <Uniform Name="seed" DisplayName="Seed" Type="float" Default="0.0" Min="0.0" Max="1000.0" Inc="1.0" ResDependent="None" Tooltip="" Row="2" Col="1" Page="0"></Uniform>
+      <Uniform Name="animateGrain" DisplayName="Animate Grain" Type="bool" Default="False" Tooltip="New scatter pattern every frame" Row="3" Col="1" Page="0"></Uniform>
+      <Uniform Name="matteDrivesBlur" DisplayName="Matte Drives Blur" Type="bool" Default="True" Tooltip="Scale blur and texture by the matte (variable blur)" Row="1" Col="0" Page="0"></Uniform>
+      <Uniform Name="invertMatte" DisplayName="Invert Matte" Type="bool" Default="False" Tooltip="" Row="3" Col="2" Page="0"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="3">
+      <Uniform Index="2" NoInput="Error" DisplayName="" Tooltip="" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Index="1" NoInput="White" InputType="Matte" DisplayName="Matte" Tooltip="Where the frost is applied. Leave empty to frost the whole frame." GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="matte"></Uniform>
+      <Uniform Name="caMode" DisplayName="Mode" Type="int" ValueType="Popup" Default="0" Tooltip="Chromatic aberration type" Row="0" Col="0" Page="1">
+         <PopupEntry Title="Off" Value="0"></PopupEntry>
+         <PopupEntry Title="Linear" Value="1"></PopupEntry>
+         <PopupEntry Title="Radial" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform Name="caAmount" DisplayName="Amount" Type="float" Default="3.0" Min="-100.0" Max="100.0" Inc="0.1" ResDependent="None" Tooltip="Red/blue separation in pixels" Row="1" Col="0" Page="1"></Uniform>
+      <Uniform Name="caAngle" DisplayName="Angle" Type="float" Default="0.0" Min="-360.0" Max="360.0" Inc="1.0" ResDependent="None" Tooltip="Direction of separation (Linear mode)" Row="2" Col="0" Page="1"></Uniform>
+      <Uniform Name="matteDrivesBlur" DisplayName="Matte Drives Blur" Type="bool" Default="True" Tooltip="Scale blur and texture by the matte (variable blur)" Row="1" Col="0" Page="0"></Uniform>
+      <Uniform Name="invertMatte" DisplayName="Invert Matte" Type="bool" Default="False" Tooltip="" Row="3" Col="2" Page="0"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="4">
+      <Uniform Index="2" NoInput="Error" DisplayName="" Tooltip="" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="adsk_results_pass3"></Uniform>
+      <Uniform Index="0" NoInput="Error" InputType="Front" DisplayName="Front" Tooltip="" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="front"></Uniform>
+      <Uniform Index="1" NoInput="White" InputType="Matte" DisplayName="Matte" Tooltip="Where the frost is applied. Leave empty to frost the whole frame." GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Mipmaps="False" Type="sampler2D" Name="matte"></Uniform>
+      <Uniform Name="blur2" DisplayName="Post Blur" Type="float" Default="2.0" Min="0.0" Max="200.0" Inc="0.1" ResDependent="None" Tooltip="Gaussian blur after the glass texture" Row="4" Col="1" Page="0"></Uniform>
+      <Uniform Name="blackLift" DisplayName="Black Lift" Type="float" Default="0.03" Min="0.0" Max="0.5" Inc="0.001" ResDependent="None" Tooltip="Raises the black level of the frosted area" Row="0" Col="2" Page="0"></Uniform>
+      <Uniform Name="highlights" DisplayName="Highlights" Type="float" Default="0.0" Min="-1.0" Max="1.0" Inc="0.01" ResDependent="None" Tooltip="Darken (-) or brighten (+) the highlights of the frosted area" Row="1" Col="2" Page="0"></Uniform>
+      <Uniform Name="mixAmount" DisplayName="Mix" Type="float" Default="1.0" Min="0.0" Max="1.0" Inc="0.01" ResDependent="None" Tooltip="" Row="2" Col="2" Page="0"></Uniform>
+      <Uniform Name="matteDrivesBlur" DisplayName="Matte Drives Blur" Type="bool" Default="True" Tooltip="Scale blur and texture by the matte (variable blur)" Row="1" Col="0" Page="0"></Uniform>
+      <Uniform Name="invertMatte" DisplayName="Invert Matte" Type="bool" Default="False" Tooltip="" Row="3" Col="2" Page="0"></Uniform>
+   <Uniform Name="overlayMode" DisplayName="Overlay Mode" Type="int" ValueType="Popup" Default="0" Tooltip="Blend the alpha over the final image" Row="0" Col="3" Page="0">
+         <PopupEntry Title="Off" Value="0"></PopupEntry>
+         <PopupEntry Title="Screen" Value="1"></PopupEntry>
+         <PopupEntry Title="Add" Value="2"></PopupEntry>
+         <PopupEntry Title="Blend" Value="3"></PopupEntry>
+      </Uniform>
+      <Uniform Name="overlayAmount" DisplayName="Overlay Amount" Type="float" Default="0.25" Min="0.0" Max="2.0" Inc="0.01" ResDependent="None" Tooltip="Strength of the overlay (in Blend mode, 1.0 = full colour over the matte)" Row="1" Col="3" Page="0"></Uniform>
+      <Uniform Name="overlayColor" DisplayName="Overlay Colour" Type="vec3" ValueType="Colour" Tooltip="Tint of the alpha overlay" Row="2" Col="3" Page="0">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0"></SubUniform>
+      </Uniform>
+   </Shader>
+   <Page Name="AX_SteamyGlass" Page="0">
+      <Col Name="Background Blur" Col="0" Page="0"></Col>
+      <Col Name="Glass Texture" Col="1" Page="0"></Col>
+      <Col Name="Levels" Col="2" Page="0"></Col>
+      <Col Name="Matte Overlay" Col="3" Page="0"></Col>
+   </Page>
+   <Page Name="Chromatic Aberration" Page="1">
+      <Col Name="Chromatic Aberration" Col="0" Page="1"></Col>
+   </Page>
+</ShaderNodePreset>

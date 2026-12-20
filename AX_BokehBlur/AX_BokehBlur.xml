@@ -1,0 +1,170 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="True" TimelineUseBack="False" MatteProvided="False" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2019.0" LimitInputsToTexture="True" Version="1" Description="Lens blur that mimics bokeh with character/texture. Alpha input drives blur area. Looks best in ACES. Questions at hello@andrearevalo.com" Name="AX_BokehBlur">
+   <Shader OutputBitDepth="Float16" Index="1">
+      <Uniform Index="0" NoInput="Black" Tooltip="The image to blur" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Index="1" NoInput="White" Tooltip="White = full blur, black = sharp" DisplayName="Blur Gradient" InputType="Matte" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="matte">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform Default="False" IconType="None" Type="bool" Tooltip="Swap blurred and sharp areas" Row="3" Col="0" Page="0" DisplayName="Invert Gradient" Name="invertMatte">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="0.75" Inc="0.01" IconType="None" Type="float" Tooltip="Brightness above which lights turn into bokeh balls" Row="1" Col="1" Page="0" DisplayName="Highlight Threshold" Name="hlThreshold">
+      </Uniform>
+      <Uniform ResDependent="None" Max="50.0" Min="0.0" Default="12.0" Inc="0.1" IconType="None" Type="float" Tooltip="How bright the bokeh balls get. Use low values on scene-linear plates" Row="0" Col="1" Page="0" DisplayName="Highlight Boost" Name="highlightBoost">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.0" Default="1.0" Inc="0.01" IconType="None" Type="float" Tooltip="How fast the highlights twinkle" Row="1" Col="3" Page="0" DisplayName="Twinkle Speed" Name="twinkleSpeed">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" IconType="None" Type="float" Tooltip="Highlights shimmer, blink and sparkle" Row="0" Col="3" Page="0" DisplayName="Twinkle" Name="twinkle">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="2">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="3">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass2" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="4">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass2" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass3" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="5">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass3" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3">
+      </Uniform>
+      <Uniform Index="2" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass4" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass4">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.5" Min="0.0" Default="0.35" Inc="0.01" IconType="None" Type="float" Tooltip="Bokeh squeezes into lemon shapes toward the frame edges" Row="2" Col="2" Page="0" DisplayName="Cat Eye" Name="catEye">
+      </Uniform>
+      <Uniform Default="True" IconType="None" Type="bool" Tooltip="On: blur stays behind sharp areas. Off: blur spills over them like a foreground object" Row="4" Col="0" Page="0" DisplayName="Keep Subject Clean" Name="blurBehind">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="0.5" Inc="0.01" IconType="None" Type="float" Tooltip="Rims, onion rings, dust and colour fringe. 0 = clean modern glass, 1.5 = vintage, up to 4 = extreme" Row="0" Col="2" Page="0" DisplayName="Lens Character" Name="lensCharacter">
+      </Uniform>
+      <Uniform ResDependent="None" Max="5" Min="0" Default="0" Inc="1" ValueType="Popup" Type="int" Tooltip="Shape of the bokeh" Row="1" Col="2" Page="0" DisplayName="Aperture" Name="aperture">
+         <PopupEntry Title="Round" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="5 Blades" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="6 Blades" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="7 Blades" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="8 Blades" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="9 Blades" Value="5">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="0.6" Inc="0.01" IconType="None" Type="float" Tooltip="Glow around bright bokeh balls" Row="2" Col="1" Page="0" DisplayName="Bloom" Name="bloom">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" IconType="None" Type="float" Tooltip="Squeeze the bokeh into tall ovals like an anamorphic lens. 1 = 2x squeeze" Row="3" Col="2" Page="0" DisplayName="Anamorphic" Name="anamorphic">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="0.75" Inc="0.01" IconType="None" Type="float" Tooltip="Brightness above which lights turn into bokeh balls" Row="1" Col="1" Page="0" DisplayName="Highlight Threshold" Name="hlThreshold">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="6">
+      <Uniform Index="0" NoInput="Black" Tooltip="The image to blur" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+      <Uniform Index="2" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass5" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass5">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="100.0" Inc="0.1" IconType="None" Type="float" Tooltip="How much the image is blurred. 0 = untouched, 100 = Blur Size, above 100 for more" Row="0" Col="0" Page="0" DisplayName="Blur Amount" Name="blurAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="7">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass6" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass6">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2" Min="0" Default="1" Inc="1" ValueType="Popup" Type="int" Tooltip="Draft for setup, Best for final renders" Row="2" Col="0" Page="0" DisplayName="Quality" Name="quality">
+         <PopupEntry Title="Draft" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Good" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Best" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="20.0" Min="-20.0" Default="0.0" Inc="0.01" IconType="None" Type="float" Tooltip="Spectral fringe on the edges of the bokeh balls. + red outside, - blue outside" Row="0" Col="4" Page="0" DisplayName="Chroma" Name="chromaWarp">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.4" Inc="0.01" IconType="None" Type="float" Tooltip="0 = even across frame, 1 = only toward the edges" Row="1" Col="4" Page="0" DisplayName="Warp Falloff" Name="warpFalloff">
+      </Uniform>
+      <Uniform ResDependent="None" Max="300.0" Min="0.0" Default="40.0" Inc="0.1" IconType="None" Type="float" Tooltip="Maximum bokeh size in pixels at 1920 wide" Row="1" Col="0" Page="0" DisplayName="Blur Size" Name="blurSize">
+      </Uniform>
+   </Shader>
+   <Page Name="Bokeh Blur" Page="0">
+      <Col Name="Blur" Col="0" Page="0">
+      </Col>
+      <Col Name="Highlights" Col="1" Page="0">
+      </Col>
+      <Col Name="Lens" Col="2" Page="0">
+      </Col>
+      <Col Name="Twinkle" Col="3" Page="0">
+      </Col>
+      <Col Name="Bokeh Aberration" Col="4" Page="0">
+      </Col>
+   </Page>
+</ShaderNodePreset>

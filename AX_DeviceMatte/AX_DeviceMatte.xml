@@ -1,0 +1,38 @@
+<?xml version="1.0" ?><ShaderNodePreset Name="AX_DeviceMatte" Description="Device matte setup. Questions at hello@andrearevalo.com" ShaderType="Matchbox" Version="3" SoftwareVersion="2020.0.0" MatteProvider="True" CommercialUsePermitted="True" SupportsAdaptiveDegradation="False" LimitInputsToTexture="True" TimelineUseBack="False">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Type="sampler2D" Name="front" Index="0" InputType="Front" DisplayName="Front" NoInput="Black" Mipmaps="False" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_MIN_FILTER="GL_LINEAR" GL_TEXTURE_MAG_FILTER="GL_LINEAR"/>
+      <Uniform Type="float" Name="radius" DisplayName="Corner Radius" Default="12" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="0" Col="0" Page="0" Tooltip=""/>
+      <Uniform Type="float" Name="inset" DisplayName="Inset" Default="0" Min="0" Max="40" Inc="0.1" ResDependent="None" Row="1" Col="0" Page="0" Tooltip=""/>
+      <Uniform Type="float" Name="softness" DisplayName="Softness px" Default="0" Min="0" Max="100" Inc="0.1" ResDependent="Width" Row="2" Col="0" Page="0" Tooltip=""/>
+      <Uniform Type="int" Name="output_mode" DisplayName="Output" ValueType="Popup" Default="0" Row="0" Col="1" Page="0" Tooltip="">
+         <PopupEntry Title="Straight RGBA" Value="0"/>
+         <PopupEntry Title="Premultiplied" Value="1"/>
+         <PopupEntry Title="Matte" Value="2"/>
+      </Uniform>
+      <Uniform Type="int" Name="top_edge" DisplayName="Phone Top" ValueType="Popup" Default="0" Row="1" Col="1" Page="0" Tooltip="">
+         <PopupEntry Title="Top" Value="0"/>
+         <PopupEntry Title="Left" Value="1"/>
+         <PopupEntry Title="Right" Value="2"/>
+         <PopupEntry Title="Bottom" Value="3"/>
+      </Uniform>
+      <Uniform Type="bool" Name="invert_matte" DisplayName="Invert Matte" Default="False" Row="2" Col="1" Page="0" Tooltip=""/>
+      <Uniform Type="bool" Name="use_hole" DisplayName="Camera 1" Default="False" Row="0" Col="0" Page="1" Tooltip=""/><Uniform Type="bool" Name="use_hole2" DisplayName="Camera 2" Default="False" Row="0" Col="1" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="hole_size" DisplayName="Camera 1 Size" Default="7" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="1" Col="0" Page="1" Tooltip=""/><Uniform Type="float" Name="hole2_size" DisplayName="Camera 2 Size" Default="7" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="1" Col="1" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="hole_x" DisplayName="Camera 1 X" Default="0" Min="-50" Max="50" Inc="0.1" ResDependent="None" Row="2" Col="0" Page="1" Tooltip=""/><Uniform Type="float" Name="hole2_x" DisplayName="Camera 2 X" Default="12" Min="-50" Max="50" Inc="0.1" ResDependent="None" Row="2" Col="1" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="hole_gap" DisplayName="Camera 1 Y" Default="3" Min="0" Max="100" Inc="0.1" ResDependent="None" Row="3" Col="0" Page="1" Tooltip=""/><Uniform Type="float" Name="hole2_gap" DisplayName="Camera 2 Y" Default="3" Min="0" Max="100" Inc="0.1" ResDependent="None" Row="3" Col="1" Page="1" Tooltip=""/>
+      <Uniform Type="bool" Name="use_notch" DisplayName="Notch" Default="False" Row="0" Col="2" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="notch_w" DisplayName="Notch Width" Default="45" Min="0" Max="100" Inc="0.1" ResDependent="None" Row="1" Col="2" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="notch_h" DisplayName="Notch Height" Default="8" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="2" Col="2" Page="1" Tooltip=""/>
+      <Uniform Type="bool" Name="use_island" DisplayName="Island" Default="False" Row="0" Col="3" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="island_w" DisplayName="Island Width" Default="31" Min="0" Max="100" Inc="0.1" ResDependent="None" Row="1" Col="3" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="island_h" DisplayName="Island Height" Default="9" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="2" Col="3" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="island_gap" DisplayName="Island Top Gap" Default="3" Min="0" Max="50" Inc="0.1" ResDependent="None" Row="3" Col="3" Page="1" Tooltip=""/>
+      <Uniform Type="float" Name="notch_round" DisplayName="Notch Top Round" Default="2" Min="0" Max="25" Inc="0.1" ResDependent="None" Row="3" Col="2" Page="1" Tooltip="Rounds the shoulders where the notch meets the top edge"/>
+   <Uniform Type="float" Name="tf_scale" DisplayName="Scale %" Default="100" Min="1" Max="400" Inc="0.1" ResDependent="None" Row="0" Col="0" Page="2" Tooltip=""/><Uniform Type="float" Name="tf_x" DisplayName="X % of Frame" Default="0" Min="-200" Max="200" Inc="0.1" ResDependent="None" Row="1" Col="0" Page="2" Tooltip=""/><Uniform Type="float" Name="tf_y" DisplayName="Y % of Frame" Default="0" Min="-200" Max="200" Inc="0.1" ResDependent="None" Row="2" Col="0" Page="2" Tooltip=""/><Uniform Type="int" Name="edge_mode" DisplayName="Front Edges" ValueType="Popup" Default="1" Row="0" Col="1" Page="2" Tooltip="">
+         
+         
+         
+      <PopupEntry Title="Black" Value="0"/><PopupEntry Title="Mirror Edges" Value="1"/><PopupEntry Title="Repeat Last" Value="2"/><PopupEntry Title="Repeat" Value="3"/></Uniform></Shader>
+   
+   
+<Page Name="Corners" Page="0"><Col Name="Shape" Col="0" Page="0"/><Col Name="Output" Col="1" Page="0"/></Page><Page Name="Cutouts" Page="1"><Col Name="Camera 1" Col="0" Page="1"/><Col Name="Camera 2" Col="1" Page="1"/><Col Name="Notch" Col="2" Page="1"/><Col Name="Island" Col="3" Page="1"/></Page><Page Name="Transform" Page="2"><Col Name="Transform" Col="0" Page="2"/><Col Name="Front" Col="1" Page="2"/></Page></ShaderNodePreset>

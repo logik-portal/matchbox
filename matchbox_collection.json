@@ -176,6 +176,96 @@
     "flame_min_version": "2012.0.0"
   },
   {
+    "name": "AX_BokehBlur",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "Yes",
+    "transition": "No",
+    "description": "Lens blur that mimics bokeh with character/texture. Alpha input drives blur area. Looks best in ACES. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2019.0.0"
+  },
+  {
+    "name": "AX_CoffeeSteam",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "Yes",
+    "transition": "No",
+    "description": "Quick coffee steam for BG cups. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2015.0.0"
+  },
+  {
+    "name": "AX_DeviceMatte",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Device matte setup. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_FilmEdge",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Film edge overlay with bleeding options. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2016.0.0"
+  },
+  {
+    "name": "AX_FreqBeauty",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Two band frequency beauty. Input matte to isolate area. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_FrontSlip",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Five layer front slip setup with gamma adjustment per layer. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_PlanetRise",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Sunrise behind a planet with atmosphere glow. Second input maps onto a sphere. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2015.0.0"
+  },
+  {
+    "name": "AX_QuickRain",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "Yes",
+    "transition": "No",
+    "description": "Quick Rain setup. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_skyGrad",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Clean sky gradient with time of day. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2015.0.0"
+  },
+  {
+    "name": "AX_SteamyGlass",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Mimics a steamy glass. Works best with a real steam on glass element. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2025.0.0"
+  },
+  {
     "name": "BB_BokehGenerator",
     "shader_type": "Matchbox",
     "action": "No",

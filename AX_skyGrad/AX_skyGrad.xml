@@ -1,0 +1,23 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" Description="Clean sky gradient with time of day. Questions at hello@andrearevalo.com" Name="AX_skyGrad">
+<Shader OutputBitDepth="Output" Index="1">
+<Uniform Name="time_of_day" DisplayName="Time of Day" Type="float" ValueType="Scalar" Row="0" Col="0" Page="0" IconType="None" Tooltip="24 hour clock: 6 = sunrise, 12 = noon, 18 = sunset" Default="17.8" Min="0" Max="24" Inc="0.05"></Uniform>
+<Uniform Name="exposure" DisplayName="Exposure" Type="float" ValueType="Scalar" Row="1" Col="0" Page="0" IconType="None" Tooltip="Brightness in stops" Default="0" Min="-6" Max="6" Inc="0.05"></Uniform>
+<Uniform Name="saturation" DisplayName="Saturation" Type="float" ValueType="Scalar" Row="2" Col="0" Page="0" IconType="None" Tooltip="Overall saturation" Default="1" Min="0" Max="2" Inc="0.01"></Uniform>
+<Uniform Name="output_space" DisplayName="Output" Type="int" ValueType="Popup" Row="3" Col="0" Page="0" IconType="None" Tooltip="Colour space of the result" Default="0"><PopupEntry Title="Rec.709 Video" Value="0"/><PopupEntry Title="Linear Rec.709" Value="1"/><PopupEntry Title="ACEScg" Value="2"/></Uniform>
+<Uniform Name="dither" DisplayName="Dither" Type="bool" ValueType="Scalar" Row="4" Col="0" Page="0" IconType="None" Tooltip="Fine noise to prevent banding" Default="True"></Uniform>
+<Uniform Name="horizon" DisplayName="Horizon Position" Type="float" ValueType="Scalar" Row="0" Col="1" Page="0" IconType="None" Tooltip="Height of the horizon: 0 = bottom, 1 = top" Default="0.2" Min="-0.5" Max="1.5" Inc="0.005"></Uniform>
+<Uniform Name="sky_height" DisplayName="Gradient Height" Type="float" ValueType="Scalar" Row="1" Col="1" Page="0" IconType="None" Tooltip="Vertical stretch of the sky gradient" Default="1" Min="0.1" Max="4" Inc="0.01"></Uniform>
+<Uniform Name="tilt" DisplayName="Horizon Tilt" Type="float" ValueType="Scalar" Row="2" Col="1" Page="0" IconType="None" Tooltip="Rotation in degrees" Default="0" Min="-45" Max="45" Inc="0.1"></Uniform>
+<Uniform Name="below_mode" DisplayName="Below Horizon" Type="int" ValueType="Popup" Row="3" Col="1" Page="0" IconType="None" Tooltip="What fills the area under the horizon" Default="0"><PopupEntry Title="Dark Falloff" Value="0"/><PopupEntry Title="Reflection" Value="1"/><PopupEntry Title="Extend Horizon" Value="2"/></Uniform>
+<Uniform Name="haze_amount" DisplayName="Haze Amount" Type="float" ValueType="Scalar" Row="0" Col="2" Page="0" IconType="None" Tooltip="Density of the horizon haze" Default="0.35" Min="0" Max="1" Inc="0.01"></Uniform>
+<Uniform Name="haze_height" DisplayName="Haze Height" Type="float" ValueType="Scalar" Row="1" Col="2" Page="0" IconType="None" Tooltip="How far haze and glow rise" Default="0.07" Min="0.005" Max="0.5" Inc="0.005"></Uniform>
+<Uniform Name="glow_amount" DisplayName="Glow Amount" Type="float" ValueType="Scalar" Row="2" Col="2" Page="0" IconType="None" Tooltip="Strength of the glow; colour follows time of day" Default="1" Min="0" Max="3" Inc="0.01"></Uniform>
+<Uniform Name="glow_width" DisplayName="Glow Width" Type="float" ValueType="Scalar" Row="3" Col="2" Page="0" IconType="None" Tooltip="Horizontal spread of the glow" Default="0.45" Min="0.05" Max="3" Inc="0.01"></Uniform>
+<Uniform Name="sun_x" DisplayName="Sun Position X" Type="float" ValueType="Scalar" Row="4" Col="2" Page="0" IconType="None" Tooltip="Horizontal centre of the glow" Default="0.65" Min="-0.5" Max="1.5" Inc="0.005"></Uniform>
+</Shader>
+<Page Name="Sky" Page="0">
+<Col Name="Time &amp; Look" Col="0" Page="0"></Col>
+<Col Name="Horizon" Col="1" Page="0"></Col>
+<Col Name="Haze &amp; Glow" Col="2" Page="0"></Col>
+</Page>
+</ShaderNodePreset>

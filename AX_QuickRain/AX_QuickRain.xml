@@ -1,0 +1,52 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="True" TimelineUseBack="False" MatteProvider="False" ShaderType="Matchbox" SoftwareVersion="2020.0" LimitInputsToTexture="True" Version="1" Description="Quick Rain setup. Questions at hello@andrearevalo.com" Name="AX_QuickRain">
+<Shader OutputBitDepth="Output" Index="1">
+<Uniform Index="0" NoInput="Error" Tooltip="" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" InputColor="67, 77, 83" InputType="Front" Type="sampler2D" DisplayName="Front" Name="front"/>
+<Uniform Index="1" NoInput="Black" Tooltip="" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" InputColor="90, 90, 90" InputType="Matte" Type="sampler2D" DisplayName="Holdout" Name="holdout"/>
+<Uniform Row="0" Col="0" Page="0" Type="int" DisplayName="Output" Name="out_mode" Tooltip="What to render" ValueType="Popup" Default="0"><PopupEntry Title="Full comp" Value="0"/><PopupEntry Title="All rain" Value="1"/><PopupEntry Title="FG rain" Value="2"/><PopupEntry Title="BG rain" Value="3"/><PopupEntry Title="All rain matte" Value="4"/></Uniform>
+<Uniform Row="1" Col="0" Page="0" Type="int" DisplayName="Input" Name="colorspace" Tooltip="Colour space of the plate" ValueType="Popup" Default="1"><PopupEntry Title="Scene linear" Value="0"/><PopupEntry Title="Video Rec709" Value="1"/></Uniform>
+<Uniform Row="2" Col="0" Page="0" Type="int" DisplayName="Quality" Name="quality" Tooltip="Number of depth layers: 32, 56, 96" ValueType="Popup" Default="1"><PopupEntry Title="Draft" Value="0"/><PopupEntry Title="Standard" Value="1"/><PopupEntry Title="High" Value="2"/></Uniform>
+<Uniform Row="3" Col="0" Page="0" Type="float" DisplayName="Mix" Name="mix_amt" Tooltip="Overall mix" Default="1" Min="0" Max="1" Inc="0.01"/>
+<Uniform Row="4" Col="0" Page="0" Type="int" DisplayName="Seed" Name="seed" Tooltip="Random variation" Default="1" Min="0" Max="999" Inc="1"/>
+<Uniform Row="0" Col="1" Page="0" Type="float" DisplayName="Rain rate mm/h" Name="rain_rate" Tooltip="Sets the drop size mix: 1 drizzle, 5 moderate, 25 heavy, 80 cloudburst" Default="15" Min="0.5" Max="150" Inc="0.5"/>
+<Uniform Row="1" Col="1" Page="0" Type="float" DisplayName="Density" Name="density" Tooltip="How many lit drops are visible" Default="1" Min="0" Max="20" Inc="0.01"/>
+<Uniform Row="2" Col="1" Page="0" Type="float" DisplayName="Drop size" Name="drop_size" Tooltip="Multiplier on drop diameter" Default="1.3" Min="0.1" Max="8" Inc="0.01"/>
+<Uniform Row="3" Col="1" Page="0" Type="float" DisplayName="Sheeting" Name="clumping" Tooltip="Uneven density of nearer drops" Default="0.85" Min="0" Max="1" Inc="0.01"/>
+<Uniform Row="4" Col="1" Page="0" Type="float" DisplayName="Sheet size m" Name="clump_size" Tooltip="World size of density variation" Default="2.5" Min="0.1" Max="50" Inc="0.1"/>
+<Uniform Row="5" Col="1" Page="0" Type="float" DisplayName="Lens-near drops" Name="fg_drops" Tooltip="Density of the closest, most defocused streaks" Default="2.5" Min="0" Max="3" Inc="0.05"/>
+<Uniform Row="0" Col="2" Page="0" Type="float" DisplayName="Shutter angle" Name="shutter" Tooltip="Degrees. Streak length is directly proportional to this" Default="180" Min="1" Max="720" Inc="1"/>
+<Uniform Row="1" Col="2" Page="0" Type="float" DisplayName="Frame rate" Name="fps" Tooltip="Project frame rate. Streak length is inversely proportional to this" Default="24" Min="1" Max="240" Inc="0.001"/>
+<Uniform Row="2" Col="2" Page="0" Type="float" DisplayName="Rain angle" Name="rain_angle" Tooltip="Fixed tilt of the fall direction in degrees. 0 is vertical. No gusting, no shear" Default="7.8" Min="-45" Max="45" Inc="0.1"/>
+<Uniform Row="3" Col="2" Page="0" Type="float" DisplayName="Time scale" Name="speed" Tooltip="Below 1 for slow motion look" Default="1" Min="0" Max="4" Inc="0.01"/>
+<Uniform Row="4" Col="2" Page="0" Type="float" DisplayName="Time offset" Name="time_offset" Tooltip="Frames" Default="100" Min="-10000" Max="10000" Inc="1"/>
+<Uniform Row="0" Col="3" Page="0" Type="float" DisplayName="Distant rain" Name="far_amount" Tooltip="Strength of the distant half of the rain" Default="0.5" Min="0" Max="5" Inc="0.05"/>
+<Uniform Row="1" Col="3" Page="0" Type="float" DisplayName="Distant variation" Name="far_var" Tooltip="Patchiness of distant rain and haze" Default="0.85" Min="0" Max="1" Inc="0.01"/>
+<Uniform Row="2" Col="3" Page="0" Type="float" DisplayName="Patch size" Name="patch_size" Tooltip="Width of patches, in frame heights" Default="0.35" Min="0.05" Max="2" Inc="0.01"/>
+<Uniform Row="3" Col="3" Page="0" Type="float" DisplayName="Plate softening" Name="softness" Tooltip="Background blur where rain is thick" Default="0.25" Min="0" Max="3" Inc="0.05"/>
+<Uniform Row="0" Col="0" Page="1" Type="float" DisplayName="Focal length mm" Name="focal" Tooltip="Match the plate lens" Default="30" Min="8" Max="600" Inc="1"/>
+<Uniform Row="1" Col="0" Page="1" Type="float" DisplayName="Sensor width mm" Name="sensor" Tooltip="36 full frame, 24.9 Super35" Default="36" Min="4" Max="70" Inc="0.1"/>
+<Uniform Row="2" Col="0" Page="1" Type="float" DisplayName="F-stop" Name="fstop" Tooltip="Depth of field. Low values give fat soft streaks near camera" Default="2.8" Min="0.7" Max="32" Inc="0.1"/>
+<Uniform Row="3" Col="0" Page="1" Type="float" DisplayName="Focus m" Name="focus_m" Tooltip="Focus distance" Default="6" Min="0.1" Max="1000" Inc="0.1"/>
+<Uniform Row="4" Col="0" Page="1" Type="float" DisplayName="Camera roll" Name="roll" Tooltip="Degrees" Default="0" Min="-180" Max="180" Inc="0.1"/>
+<Uniform Row="0" Col="1" Page="1" Type="float" DisplayName="Near limit m" Name="near_m" Tooltip="Closest rain" Default="1.6" Min="0.1" Max="100" Inc="0.1"/>
+<Uniform Row="1" Col="1" Page="1" Type="float" DisplayName="Far limit m" Name="far_m" Tooltip="Farthest individual streaks" Default="16" Min="0.5" Max="1000" Inc="0.5"/>
+<Uniform Row="2" Col="1" Page="1" Type="bool" DisplayName="Use holdout" Name="use_holdout" Tooltip="Holdout matte hides rain behind objects" Default="False"/>
+<Uniform Row="3" Col="1" Page="1" Type="float" DisplayName="Holdout dist m" Name="holdout_m" Tooltip="Distance of the matted object" Default="4" Min="0.1" Max="1000" Inc="0.1"/>
+<Uniform Row="4" Col="1" Page="1" Type="float" DisplayName="FG/BG split m" Name="split_m" Tooltip="Distance that separates FG from BG rain" Default="5" Min="0.1" Max="1000" Inc="0.1"/>
+<Uniform Row="0" Col="0" Page="2" Type="float" DisplayName="Drop brightness" Name="brightness" Tooltip="Radiance of drops" Default="1" Min="0" Max="20" Inc="0.05"/>
+<Uniform Row="1" Col="0" Page="2" Type="float" DisplayName="Opacity" Name="opacity" Tooltip="Streak strength. 1 is the calibrated value" Default="1" Min="0" Max="10" Inc="0.05"/>
+<Uniform Row="2" Col="0" Page="2" Type="float" DisplayName="Ambient pickup" Name="env_pickup" Tooltip="Drop colour from whole plate" Default="1" Min="0" Max="4" Inc="0.01"/>
+<Uniform Row="3" Col="0" Page="2" Type="float" DisplayName="Highlight pickup" Name="highlight" Tooltip="Glints from bright areas behind drops" Default="1.5" Min="0" Max="8" Inc="0.01"/>
+<Uniform Row="4" Col="0" Page="2" Type="float" DisplayName="Streak breakup" Name="shimmer" Tooltip="Dashes and fading along each streak. 0 gives clean bars" Default="0.7" Min="0" Max="1" Inc="0.01"/>
+<Uniform Row="5" Col="0" Page="2" Type="float" DisplayName="Cool tint" Name="cool" Tooltip="Slight blue shift" Default="0.15" Min="0" Max="1" Inc="0.01"/>
+<Uniform Row="0" Col="1" Page="2" Type="float" DisplayName="Rain haze" Name="haze" Tooltip="Veil from unresolved distant rain" Default="0.25" Min="0" Max="10" Inc="0.05"/>
+<Uniform Row="1" Col="1" Page="2" Type="float" DisplayName="Haze brightness" Name="haze_light" Tooltip="Veil luminance" Default="1" Min="0" Max="4" Inc="0.01"/>
+<Uniform Row="0" Col="2" Page="2" Type="bool" DisplayName="Backlight" Name="use_light" Tooltip="Rain lights up around a source" Default="False"/>
+<Uniform Row="1" Col="2" Page="2" Type="float" DisplayName="Light X" Name="light_x" Tooltip="Screen position 0 to 1" Default="0.5" Min="-0.5" Max="1.5" Inc="0.001"/>
+<Uniform Row="2" Col="2" Page="2" Type="float" DisplayName="Light Y" Name="light_y" Tooltip="Screen position 0 to 1" Default="0.7" Min="-0.5" Max="1.5" Inc="0.001"/>
+<Uniform Row="3" Col="2" Page="2" Type="float" DisplayName="Light intensity" Name="light_int" Tooltip="Backlight strength" Default="0.8" Min="0" Max="20" Inc="0.05"/>
+<Uniform Row="4" Col="2" Page="2" Type="float" DisplayName="Light radius" Name="light_radius" Tooltip="Falloff size, frame heights" Default="0.22" Min="0.01" Max="3" Inc="0.01"/>
+</Shader>
+<Page Name="Rain" Page="0"><Col Name="Setup" Col="0" Page="0"/><Col Name="Amount" Col="1" Page="0"/><Col Name="Motion" Col="2" Page="0"/><Col Name="Distant" Col="3" Page="0"/></Page>
+<Page Name="Camera" Page="1"><Col Name="Lens" Col="0" Page="1"/><Col Name="Depth" Col="1" Page="1"/></Page>
+<Page Name="Look" Page="2"><Col Name="Drops" Col="0" Page="2"/><Col Name="Air" Col="1" Page="2"/><Col Name="Light" Col="2" Page="2"/></Page>
+</ShaderNodePreset>
