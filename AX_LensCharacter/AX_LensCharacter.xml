@@ -1,0 +1,216 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="True" TimelineUseBack="False" MatteProvider="False" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2020.0.0" LimitInputsToTexture="True" Version="1" Description="Lens character and optics simulator. Looks best in ACEScg. Questions and suggestion at hello@andrearevalo.com" Name="AX_LensCharacter">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Max="13" Min="0" Default="0" Inc="1" Row="0" Col="0" Page="0" Tooltip="" DisplayName="Lens Preset" Type="int" Name="lens_preset" ValueType="Popup">
+         <PopupEntry Title="Custom (sliders only)" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Zeiss Master Prime (clinical)" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Leica Summilux-C (rectilinear)" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Zeiss Super Speed MkII (80s)" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="Cooke Speed Panchro (vintage)" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="Canon K35 (warm, pastel)" Value="5">
+         </PopupEntry>
+         <PopupEntry Title="Helios 44-2 (swirl)" Value="6">
+         </PopupEntry>
+         <PopupEntry Title="Petzval (extreme swirl)" Value="7">
+         </PopupEntry>
+         <PopupEntry Title="Kowa Anamorphic (amber flare)" Value="8">
+         </PopupEntry>
+         <PopupEntry Title="Panavision C-Series" Value="9">
+         </PopupEntry>
+         <PopupEntry Title="LOMO Round-Front" Value="10">
+         </PopupEntry>
+         <PopupEntry Title="Atlas Orion (blue streak)" Value="11">
+         </PopupEntry>
+         <PopupEntry Title="Hawk V-Lite (clean anamorphic)" Value="12">
+         </PopupEntry>
+         <PopupEntry Title="Cooke Anamorphic SF (saddle)" Value="13">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.0" Default="1.0" Inc="0.01" Row="1" Col="0" Page="0" Tooltip="Scales the preset's character. Sliders are added on top." DisplayName="Preset Amount" Type="float" Name="preset_amount">
+      </Uniform>
+      <Uniform Max="1" Min="0" Default="0" Inc="1" Row="2" Col="0" Page="0" Tooltip="" DisplayName="Working Space" Type="int" Name="working_space" ValueType="Popup">
+         <PopupEntry Title="Video (Rec709)" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Scene Linear (ACEScg / Rec709 Lin)" Value="1">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="3" Min="0" Default="0" Inc="1" Row="3" Col="0" Page="0" Tooltip="" DisplayName="View" Type="int" Name="view" ValueType="Popup">
+         <PopupEntry Title="Result" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Distortion Grid" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Softness Map" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Streaks Only" Value="3">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="1" Page="0" Tooltip="Distortion and mustache on/off (presets included)." DisplayName="Use Distortion" Type="bool" Name="use_distortion">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-2.0" Default="0.0" Inc="0.005" Row="1" Col="1" Page="0" Tooltip="Added to preset. + barrel, - pincushion." DisplayName="Distortion" Type="float" Name="distortion">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-2.0" Default="0.0" Inc="0.01" Row="2" Col="1" Page="0" Tooltip="Added to the preset's vertical/horizontal ratio. Negative = saddle." DisplayName="Vertical Dist" Type="float" Name="y_ratio">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="-1.0" Default="0.0" Inc="0.005" Row="3" Col="1" Page="0" Tooltip="Wavy 'handlebar' distortion." DisplayName="Mustache" Type="float" Name="mustache">
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="2" Page="0" Tooltip="Corner softness, swirl and oval bokeh on/off (presets included)." DisplayName="Use Softness" Type="bool" Name="use_soft">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="-40.0" Default="0.0" Inc="0.1" Row="1" Col="2" Page="0" Tooltip="Corner blur in pixels (HD-relative). Added to preset. Needs image detail to show; check View &gt; Softness Map." DisplayName="Corner Soft" Type="float" Name="softness">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="-1.0" Default="0.0" Inc="0.01" Row="2" Col="2" Page="0" Tooltip="Lower = more of the frame goes soft." DisplayName="Soft Start" Type="float" Name="softness_start">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="0.3" Default="2.0" Inc="0.05" Row="3" Col="2" Page="0" Tooltip="Higher = sharper centre and much softer corners." DisplayName="Soft Falloff" Type="float" Name="softness_power">
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="3" Page="0" Tooltip="Vignette on/off (presets included)." DisplayName="Use Vignette" Type="bool" Name="use_vignette">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="-1.0" Default="0.0" Inc="0.01" Row="1" Col="3" Page="0" Tooltip="Added to preset." DisplayName="Vignette" Type="float" Name="vignette">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.2" Default="1.0" Inc="0.01" Row="2" Col="3" Page="0" Tooltip="Smaller = vignette reaches further into the frame." DisplayName="Vignette Size" Type="float" Name="vignette_size">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="-1.5" Default="0.0" Inc="0.05" Row="3" Col="3" Page="0" Tooltip="Hardness of the vignette edge. Added to preset." DisplayName="Vignette Fall" Type="float" Name="vignette_falloff">
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="0" Page="1" Tooltip="Anamorphic streaks on/off (presets included)." DisplayName="Use Streaks" Type="bool" Name="use_streaks">
+      </Uniform>
+      <Uniform ResDependent="None" Max="6.0" Min="-3.0" Default="0.0" Inc="0.005" Row="1" Col="0" Page="1" Tooltip="Added to preset. Gentle curve: small moves near 0 are subtle." DisplayName="Streak Amount" Type="float" Name="streak_amount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.05" Default="1.0" Inc="0.01" Row="2" Col="0" Page="1" Tooltip="Multiplies the preset's streak length." DisplayName="Streak Length" Type="float" Name="streak_length">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.0" Default="0.6" Inc="0.01" Row="3" Col="0" Page="1" Tooltip="Brightness where streaks start, on a display-like scale in both working spaces. Lower = more streaks." DisplayName="Streak Thresh" Type="float" Name="streak_threshold">
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="1" Page="1" Tooltip="Veiling glare on/off (presets included)." DisplayName="Use Glare" Type="bool" Name="use_glare">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="-1.0" Default="0.0" Inc="0.01" Row="1" Col="1" Page="1" Tooltip="Lower contrast and lifted blacks from internal light spread. Added to preset." DisplayName="Veiling Glare" Type="float" Name="veil">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="5.0" Default="120.0" Inc="1.0" Row="2" Col="1" Page="1" Tooltip="Spread of the veiling glare in pixels (HD-relative)." DisplayName="Glare Size" Type="float" Name="glare_size">
+      </Uniform>
+      <Uniform Inc="0.01" Row="3" Col="1" Page="1" Tooltip="White = use the preset's flare colour. Any other colour overrides it." DisplayName="Streak Tint" Type="vec3" Name="streak_tint" ValueType="Colour">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="1.0">
+         </SubUniform>
+      </Uniform>
+      <Uniform Default="True" Row="0" Col="2" Page="1" Tooltip="Chromatic aberration on/off (presets included)." DisplayName="Use CA" Type="bool" Name="use_ca">
+      </Uniform>
+      <Uniform ResDependent="None" Max="30.0" Min="-30.0" Default="0.0" Inc="0.1" Row="1" Col="2" Page="1" Tooltip="Lateral CA in pixels at the corner (HD-relative). Added to preset." DisplayName="Chromatic Ab" Type="float" Name="ca">
+      </Uniform>
+      <Uniform Default="True" Row="2" Col="2" Page="1" Tooltip="Coating warmth on/off (presets included)." DisplayName="Use Warmth" Type="bool" Name="use_warmth">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-2.0" Default="0.0" Inc="0.01" Row="3" Col="2" Page="1" Tooltip="Coating colour cast. + warm, - cool. Added to preset." DisplayName="Warmth" Type="float" Name="warmth">
+      </Uniform>
+      <Uniform Inc="0.001" Row="0" Col="3" Page="1" Tooltip="" DisplayName="Optical Centre" Type="vec2" Name="center" ValueType="Position">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="0.5">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="-1000000.0" Default="0.5">
+         </SubUniform>
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="-2.0" Default="0.0" Inc="0.01" Row="2" Col="3" Page="1" Tooltip="Tangential stretch of the corner blur (Helios/Petzval). Needs softness." DisplayName="Swirl Bokeh" Type="float" Name="swirl">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="-1.0" Default="0.0" Inc="0.01" Row="3" Col="3" Page="1" Tooltip="Vertical oval blur kernel, 1 = 2x anamorphic. Needs softness." DisplayName="Oval Bokeh" Type="float" Name="oval">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="2">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="3">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass2" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="4">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass3" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="5">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass4" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass4">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="6">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass5" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass5">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="7">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass3" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="8">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass7" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass7">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="9">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass8" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass8">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="10">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass9" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass9">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="11">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass10" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass10">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="12">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass11" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass11">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="13">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass2" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2">
+      </Uniform>
+      <Uniform Index="1" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass3" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3">
+      </Uniform>
+      <Uniform Index="2" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass6" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass6">
+      </Uniform>
+      <Uniform Index="3" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass12" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass12">
+      </Uniform>
+      <Uniform Index="4" NoInput="Error" Tooltip="" DisplayName="adsk_results_pass1" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="adsk_results_pass1">
+      </Uniform>
+   </Shader>
+   <Page Name="Lens" Page="0">
+      <Col Name="Lens" Col="0" Page="0">
+      </Col>
+      <Col Name="Distortion" Col="1" Page="0">
+      </Col>
+      <Col Name="Softness" Col="2" Page="0">
+      </Col>
+      <Col Name="Vignette" Col="3" Page="0">
+      </Col>
+   </Page>
+   <Page Name="Flare / Colour" Page="1">
+      <Col Name="Streaks" Col="0" Page="1">
+      </Col>
+      <Col Name="Glare" Col="1" Page="1">
+      </Col>
+      <Col Name="CA / Warmth" Col="2" Page="1">
+      </Col>
+      <Col Name="Centre / Bokeh" Col="3" Page="1">
+      </Col>
+   </Page>
+</ShaderNodePreset>

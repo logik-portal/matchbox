@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="False" TimelineUseBack="False" MatteProvider="True" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2020.0.0" LimitInputsToTexture="True" Version="1" Description="Fingerprint generator. Questions and suggestion at hello@andrearevalo.com" Name="AX_Fingerprint">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Index="0" NoInput="Black" Tooltip="Sets the output resolution. Its image is passed through when Output is set to Front or Front x Matte." DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+
+      <!-- Column 0 : Generate -->
+      <Uniform ResDependent="None" Max="100000.0" Min="0.0" Default="1.0" Inc="1.0" Tooltip="Random seed. Every value gives a completely new set of prints." Row="0" Col="0" Page="0" DisplayName="Seed" Type="float" Name="seed">
+      </Uniform>
+      <Uniform Max="6" Min="0" Default="0" Inc="1" Tooltip="Ridge pattern. Random picks per print with a natural distribution (mostly loops and whorls)." Row="1" Col="0" Page="0" DisplayName="Pattern" Type="int" Name="pattern" ValueType="Popup">
+         <PopupEntry Title="Random" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Arch" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Tented Arch" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Loop Left" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="Loop Right" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="Whorl" Value="5">
+         </PopupEntry>
+         <PopupEntry Title="Double Loop" Value="6">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="64" Min="1" Default="1" Inc="1" Tooltip="Number of prints. With more than one, prints are scattered around Centre." Row="2" Col="0" Page="0" DisplayName="Count" Type="int" Name="count">
+      </Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Spread of the prints when Count is above 1 (1 = whole frame)." Row="3" Col="0" Page="0" DisplayName="Scatter" Type="float" Name="scatter">
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="What goes to the RGB result. The matte output always carries the generated alpha." Row="4" Col="0" Page="0" DisplayName="Output" Type="int" Name="outputMode" ValueType="Popup">
+         <PopupEntry Title="Matte" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Front" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Front x Matte" Value="2">
+         </PopupEntry>
+      </Uniform>
+
+      <!-- Column 1 : Transform (Centre uses rows 0 and 1) -->
+      <Uniform Row="0" Col="1" Page="0" Type="vec2" DisplayName="Centre" Tooltip="Print centre (or centre of the scatter area), normalised 0-1." Name="center" ValueType="Position">
+         <SubUniform ResDependent="None" Max="100.0" Min="-100.0" Default="0.5" Inc="0.001">
+         </SubUniform>
+         <SubUniform ResDependent="None" Max="100.0" Min="-100.0" Default="0.5" Inc="0.001">
+         </SubUniform>
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.001" Default="0.8" Inc="0.001" Tooltip="Print height as a fraction of frame height." Row="2" Col="1" Page="0" DisplayName="Size" Type="float" Name="size">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3600.0" Min="-3600.0" Default="0.0" Inc="0.1" Tooltip="Rotation in degrees." Row="3" Col="1" Page="0" DisplayName="Rotation" Type="float" Name="rotation">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.25" Inc="0.01" Tooltip="Random size, rotation and opacity per print. 1 = fully random rotation." Row="4" Col="1" Page="0" DisplayName="Variation" Type="float" Name="variation">
+      </Uniform>
+
+      <!-- Column 2 : Ridges -->
+      <Uniform ResDependent="None" Max="200.0" Min="4.0" Default="42.0" Inc="0.1" Tooltip="Number of ridges across the height of a print." Row="0" Col="2" Page="0" DisplayName="Ridge Count" Type="float" Name="ridgeCount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.5" Inc="0.01" Tooltip="Ridge thickness as a fraction of ridge spacing." Row="1" Col="2" Page="0" DisplayName="Ridge Width" Type="float" Name="ridgeWidth">
+      </Uniform>
+      <Uniform ResDependent="None" Max="3.0" Min="0.0" Default="0.6" Inc="0.01" Tooltip="Organic warping and spacing variation of the ridge flow." Row="2" Col="2" Page="0" DisplayName="Distortion" Type="float" Name="distortion">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.5" Inc="0.01" Tooltip="Ridge endings and forks, breaks, sweat pores and creases." Row="3" Col="2" Page="0" DisplayName="Detail" Type="float" Name="detail">
+      </Uniform>
+      <Uniform Row="4" Col="2" Page="0" Default="False" Tooltip="Ink the valleys instead of the ridges." DisplayName="Invert Ridges" Type="bool" Name="invertRidges">
+      </Uniform>
+
+      <!-- Column 3 : Impression -->
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.5" Inc="0.01" Tooltip="Uneven finger pressure: patchy density, ridge thickness and grain." Row="0" Col="3" Page="0" DisplayName="Pressure" Type="float" Name="pressureVar">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="0.3" Inc="0.01" Tooltip="Softness and irregularity of the print outline." Row="1" Col="3" Page="0" DisplayName="Edge" Type="float" Name="edge">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Randomly cuts prints off on one side to make partial prints." Row="2" Col="3" Page="0" DisplayName="Partial" Type="float" Name="partial">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Streaky smeared areas." Row="3" Col="3" Page="0" DisplayName="Smudge" Type="float" Name="smudge">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Overall print opacity." Row="4" Col="3" Page="0" DisplayName="Opacity" Type="float" Name="opacity">
+      </Uniform>
+   </Shader>
+
+   <Page Name="Fingerprint" Page="0">
+      <Col Name="Generate" Col="0" Page="0">
+      </Col>
+      <Col Name="Transform" Col="1" Page="0">
+      </Col>
+      <Col Name="Ridges" Col="2" Page="0">
+      </Col>
+      <Col Name="Impression" Col="3" Page="0">
+      </Col>
+   </Page>
+</ShaderNodePreset>

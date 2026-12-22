@@ -1,0 +1,108 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="False" TimelineUseBack="False" MatteProvider="True" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2020.0.0" LimitInputsToTexture="True" Version="2" Description="Mimic of moon glow. Front = background, Back = moon texture gets wrapped on a sphere. Matte = cloud alpha to occlude and interact with glow. Questions and suggestion at hello@andrearevalo.com" Name="AX_MoonGlow">
+   <Shader OutputBitDepth="Output" Index="1">
+      <Uniform Index="0" NoInput="Black" Tooltip="Background plate - moon and glow go on top" DisplayName="Background" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front">
+      </Uniform>
+      <Uniform Index="1" NoInput="White" Tooltip="Texture wrapped onto the moon sphere (lat-long map or flat photo)" DisplayName="Moon Texture" InputType="Back" Mipmaps="True" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_REPEAT" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR_MIPMAP_LINEAR" Type="sampler2D" Name="back">
+      </Uniform>
+      <Uniform Index="2" NoInput="Black" Tooltip="Cloud alpha (white = cloud)" DisplayName="Cloud Alpha" InputType="Matte" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="matte">
+      </Uniform>
+      <Uniform Row="0" Col="0" Page="0" Type="vec2" DisplayName="Moon Center" Tooltip="Moon position in frame" ValueType="Position" Name="moonCenter">
+         <SubUniform ResDependent="None" Max="100.0" Min="-100.0" Default="0.5"></SubUniform>
+         <SubUniform ResDependent="None" Max="100.0" Min="-100.0" Default="0.55"></SubUniform>
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.001" Default="0.06" Inc="0.001" Tooltip="Moon radius (fraction of frame height)" Row="2" Col="0" Page="0" Type="float" DisplayName="Moon Size" Name="moonRadius">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Moon brightness" Row="3" Col="0" Page="0" Type="float" DisplayName="Moon Brightness" Name="moonGain">
+      </Uniform>
+      <Uniform Inc="0.01" Tooltip="Tint for the moon and its glow" Row="4" Col="0" Page="0" IconType="None" Type="vec3" ValueType="Colour" DisplayName="Moon Tint" Name="moonTint">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="1.0"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.98"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.95"></SubUniform>
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="0 = new, 0.5 = half, 1 = full" Row="0" Col="1" Page="0" Type="float" DisplayName="Phase" Name="phase">
+      </Uniform>
+      <Uniform ResDependent="None" Max="360.0" Min="-360.0" Default="0.0" Inc="1.0" Tooltip="Direction of the sunlit side (degrees)" Row="1" Col="1" Page="0" Type="float" DisplayName="Lit Angle" Name="litAngle">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.04" Inc="0.005" Tooltip="Faint light on the dark side" Row="2" Col="1" Page="0" Type="float" DisplayName="Earthshine" Name="earthshine">
+      </Uniform>
+      <Uniform Max="1" Min="0" Default="0" Inc="1" Tooltip="How the Moon Texture input is mapped" Row="0" Col="2" Page="0" Type="int" ValueType="Popup" DisplayName="Texture Mapping" Name="mapMode">
+         <PopupEntry Title="Lat-Long Sphere" Value="0"></PopupEntry>
+         <PopupEntry Title="Flat Photo" Value="1"></PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="100000.0" Min="-100000.0" Default="0.0" Inc="0.5" Tooltip="Rotate the sphere (degrees) - animate for a turning planet" Row="1" Col="2" Page="0" Type="float" DisplayName="Spin" Name="spin">
+      </Uniform>
+      <Uniform ResDependent="None" Max="180.0" Min="-180.0" Default="0.0" Inc="0.5" Tooltip="Tilt the sphere toward / away from camera" Row="2" Col="2" Page="0" Type="float" DisplayName="Tilt" Name="tilt">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.01" Default="1.0" Inc="0.01" Tooltip="Scale the texture on the sphere: above 1 enlarges, below 1 shrinks" Row="3" Col="2" Page="0" Type="float" DisplayName="Texture Scale" Name="texScale">
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="What to output" Row="0" Col="3" Page="0" Type="int" ValueType="Popup" DisplayName="Output" Name="outputMode">
+         <PopupEntry Title="Comp over Background" Value="0"></PopupEntry>
+         <PopupEntry Title="Elements Only" Value="1"></PopupEntry>
+         <PopupEntry Title="No Clouds" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="Which matte to output" Row="1" Col="3" Page="0" Type="int" ValueType="Popup" DisplayName="Alpha" Name="alphaMode">
+         <PopupEntry Title="Moon + Glow minus Clouds" Value="0"></PopupEntry>
+         <PopupEntry Title="Moon + Glow + Clouds" Value="1"></PopupEntry>
+         <PopupEntry Title="Holdout" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.0" Default="0.45" Inc="0.01" Tooltip="Overall glow (also drives cloud lighting)" Row="0" Col="0" Page="1" Type="float" DisplayName="Intensity" Name="glowIntensity">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.01" Default="2.5" Inc="0.05" Tooltip="Size of the glow, in moon radii" Row="1" Col="0" Page="1" Type="float" DisplayName="Spread" Name="glowSpread">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.65" Inc="0.01" Tooltip="0 = hard-edged glow, 1 = very soft falloff" Row="2" Col="0" Page="1" Type="float" DisplayName="Softness" Name="glowSoftness">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.0" Default="0.5" Inc="0.01" Tooltip="Glow where there is no cloud" Row="3" Col="0" Page="1" Type="float" DisplayName="Clear Sky Glow" Name="haze">
+      </Uniform>
+      <Uniform Inc="0.01" Tooltip="Cool colour close to the moon" Row="0" Col="1" Page="1" IconType="None" Type="vec3" ValueType="Colour" DisplayName="Inner Colour" Name="innerColor">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.7"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.85"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="1.0"></SubUniform>
+      </Uniform>
+      <Uniform Inc="0.01" Tooltip="Warm colour at the glow edge" Row="1" Col="1" Page="1" IconType="None" Type="vec3" ValueType="Colour" DisplayName="Edge Colour" Name="outerColor">
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="1.0"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.52"></SubUniform>
+         <SubUniform ResDependent="None" Max="1000000.0" Min="0.0" Default="0.18"></SubUniform>
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.5" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Strength of the cool-to-warm shift" Row="2" Col="1" Page="1" Type="float" DisplayName="Chroma" Name="chromaAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="5.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Where the glow turns warm" Row="3" Col="1" Page="1" Type="float" DisplayName="Chroma Position" Name="chromaPosition">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Break up the glow edge" Row="0" Col="2" Page="1" Type="float" DisplayName="Noise" Name="noiseAmount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="50.0" Min="0.01" Default="1.0" Inc="0.01" Tooltip="Size of the noise pattern" Row="1" Col="2" Page="1" Type="float" DisplayName="Noise Size" Name="noiseSize">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="-100.0" Default="0.0" Inc="0.01" Tooltip="0 = static, otherwise animates" Row="2" Col="2" Page="1" Type="float" DisplayName="Noise Speed" Name="noiseSpeed">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.5" Inc="0.01" Tooltip="Removes fine detail from the noise" Row="3" Col="2" Page="1" Type="float" DisplayName="Noise Softness" Name="noiseSoftness">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Multiplier on the cloud alpha (alpha 1 = fully opaque)" Row="0" Col="0" Page="2" Type="float" DisplayName="Density" Name="cloudDensity">
+      </Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.0" Default="1.8" Inc="0.01" Tooltip="How brightly the moon lights the clouds" Row="1" Col="0" Page="2" Type="float" DisplayName="Lighting" Name="cloudLight">
+      </Uniform>
+      <Uniform ResDependent="None" Max="20.0" Min="0.01" Default="1.5" Inc="0.01" Tooltip="How far from the moon clouds catch light" Row="2" Col="0" Page="2" Type="float" DisplayName="Light Spread" Name="cloudSpread">
+      </Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="0.0" Default="2.5" Inc="0.01" Tooltip="Extra light on thin cloud edges" Row="3" Col="0" Page="2" Type="float" DisplayName="Silver Lining" Name="silverLining">
+      </Uniform>
+      <Uniform ResDependent="None" Max="50.0" Min="0.0" Default="3.0" Inc="0.05" Tooltip="Cloud self-shadowing (dark sides facing away)" Row="0" Col="1" Page="2" Type="float" DisplayName="Shadows" Name="shadowStrength">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="0 = clouds hide the clear-sky glow, 1 = glow sits on top" Row="1" Col="1" Page="2" Type="float" DisplayName="Glow Over Cloud" Name="glowOverCloud">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Pastel colour fringes in thin cloud near the moon" Row="2" Col="1" Page="2" Type="float" DisplayName="Iridescence" Name="iridescence">
+      </Uniform>
+   </Shader>
+   <Page Name="Moon" Page="0">
+      <Col Name="Moon" ColType="Column" Col="0" Page="0"></Col>
+      <Col Name="Phase" ColType="Column" Col="1" Page="0"></Col>
+      <Col Name="Texture" ColType="Column" Col="2" Page="0"></Col>
+      <Col Name="Output" ColType="Column" Col="3" Page="0"></Col>
+   </Page>
+   <Page Name="Glow" Page="1">
+      <Col Name="Glow" ColType="Column" Col="0" Page="1"></Col>
+      <Col Name="Colour" ColType="Column" Col="1" Page="1"></Col>
+      <Col Name="Edge Noise" ColType="Column" Col="2" Page="1"></Col>
+   </Page>
+   <Page Name="Clouds" Page="2">
+      <Col Name="Clouds" ColType="Column" Col="0" Page="2"></Col>
+      <Col Name="Shading" ColType="Column" Col="1" Page="2"></Col>
+   </Page>
+</ShaderNodePreset>

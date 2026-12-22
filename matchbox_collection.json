@@ -212,6 +212,15 @@
     "flame_min_version": "2016.0.0"
   },
   {
+    "name": "AX_Fingerprint",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Fingerprint generator. Questions and suggestion at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
     "name": "AX_FreqBeauty",
     "shader_type": "Matchbox",
     "action": "No",
@@ -227,6 +236,24 @@
     "timeline": "No",
     "transition": "No",
     "description": "Five layer front slip setup with gamma adjustment per layer. Questions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_LensCharacter",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "Yes",
+    "transition": "No",
+    "description": "Lens character and optics simulator. Looks best in ACEScg. Questions and suggestion at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
+  },
+  {
+    "name": "AX_MoonGlow",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "No",
+    "transition": "No",
+    "description": "Mimic of moon glow. Front = background, Back = moon texture gets wrapped on a sphere. Matte = cloud alpha to occlude and interact with glow. Questions and suggestion at hello@andrearevalo.com",
     "flame_min_version": "2020.0.0"
   },
   {
