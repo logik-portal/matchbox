@@ -181,7 +181,7 @@
     "action": "No",
     "timeline": "Yes",
     "transition": "No",
-    "description": "Lens blur that mimics bokeh with character/texture. Alpha input drives blur area. Looks best in ACES. Questions at hello@andrearevalo.com",
+    "description": "Bokeh centric lens blur with different bokeh character. Input 1 Front, Input 2 Depth Mask, Input 3 Alpha. Questions and suggestions at hello@andrearevalo.com",
     "flame_min_version": "2019.0.0"
   },
   {
@@ -199,7 +199,7 @@
     "action": "No",
     "timeline": "No",
     "transition": "No",
-    "description": "Device matte setup. Questions at hello@andrearevalo.com",
+    "description": "Device matte with options for 2 cameras, notch and dynamic island. Questions and suggestions at hello@andrearevalo.com",
     "flame_min_version": "2020.0.0"
   },
   {
@@ -264,6 +264,15 @@
     "transition": "No",
     "description": "Sunrise behind a planet with atmosphere glow. Second input maps onto a sphere. Questions at hello@andrearevalo.com",
     "flame_min_version": "2015.0.0"
+  },
+  {
+    "name": "AX_PrintMedia",
+    "shader_type": "Matchbox",
+    "action": "No",
+    "timeline": "Yes",
+    "transition": "No",
+    "description": "Mimics look of newpaper and magazine printing. Questions and suggestions at hello@andrearevalo.com",
+    "flame_min_version": "2020.0.0"
   },
   {
     "name": "AX_QuickRain",

@@ -2,7 +2,7 @@
 
 ## Description
 
-Lens blur that mimics bokeh with character/texture. Alpha input drives blur area. Looks best in ACES. Questions at hello@andrearevalo.com
+Bokeh centric lens blur with different bokeh character. Input 1 Front, Input 2 Depth Mask, Input 3 Alpha. Questions and suggestions at hello@andrearevalo.com
 
 ## Flame Requirements
 

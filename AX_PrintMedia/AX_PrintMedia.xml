@@ -1,0 +1,244 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="True" TimelineUseBack="False" MatteProvider="True" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2020.0.0" LimitInputsToTexture="True" Version="1" Description="Mimics look of newpaper and magazine printing. Questions and suggestions at hello@andrearevalo.com" Name="AX_PrintMedia">
+   <Shader OutputBitDepth="Float16" Index="1">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.5" Default="6.0" Inc="0.1" Tooltip="3-5 fine, 6-9 close-up, 15 and up pop art" UIConditionSource="useDots" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="1" Page="0" DisplayName="Dot Size" Name="pitch" ChannelName="pitch" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="10.0" Min="-10.0" Default="0.0" Inc="0.05" Tooltip="In stops" UIConditionSource="usePicture" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="2" Page="0" DisplayName="Brightness" Name="brightness" ChannelName="brightness" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="1.1" Inc="0.01" Tooltip="1 = unchanged" UIConditionSource="usePicture" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="2" Page="0" DisplayName="Contrast" Name="contrastAmt" ChannelName="contrastAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="4.0" Min="0.0" Default="1.15" Inc="0.01" Tooltip="Colour strength. 1 = unchanged" UIConditionSource="usePicture" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="2" Page="0" DisplayName="Colour" Name="colourAmt" ChannelName="colourAmt" Type="float"></Uniform>
+      <Uniform Max="4" Min="0" Default="0" Inc="1" Tooltip="Must match your Front and Back inputs" Row="2" Col="0" Page="0" DisplayName="Colour Space" Name="colourSpace" ChannelName="colourSpace" Type="int" ValueType="Popup">
+         <PopupEntry Title="Rec.709 Video" Value="0"></PopupEntry>
+         <PopupEntry Title="sRGB" Value="1"></PopupEntry>
+         <PopupEntry Title="Scene-Linear Rec.709" Value="2"></PopupEntry>
+         <PopupEntry Title="ACEScg" Value="3"></PopupEntry>
+         <PopupEntry Title="ACEScct" Value="4"></PopupEntry>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="What the picture is printed on" Row="0" Col="0" Page="0" DisplayName="Media" Name="treatment" ChannelName="treatment" Type="int" ValueType="Popup">
+         <PopupEntry Title="Newspaper" Value="0"></PopupEntry>
+         <PopupEntry Title="Magazine Gloss" Value="1"></PopupEntry>
+         <PopupEntry Title="Magazine Matte" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform Default="True" Tooltip="Adjusts the picture before it is printed" Row="0" Col="2" Page="0" DisplayName="Enable Picture" Name="usePicture" Type="bool"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="2">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front"><Duplicate></Duplicate></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass1"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="brightness"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="contrastAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="colourAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="colourSpace"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="usePicture"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float32" Index="3">
+      <Uniform ResDependent="None" Max="400.0" Min="1.0" Default="90.0" Inc="0.5" Tooltip="Size of the sheet in the frame" UIConditionSource="useEdges" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="3" Page="0" DisplayName="Size %" Name="sizeAmt" ChannelName="sizeAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="3600.0" Min="-3600.0" Default="-1.5" Inc="0.1" Tooltip="Turns the sheet" UIConditionSource="useEdges" UIConditionValue="True" UIConditionType="Disable" Row="4" Col="3" Page="0" DisplayName="Rotation" Name="rotAmt" ChannelName="rotAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="100 = standard" UIConditionSource="useFolds" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="1" Page="1" DisplayName="Fold Amount" Name="foldAmt" ChannelName="foldAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="0 = clean cut, 100 = standard, 200 = double. The style follows Media" UIConditionSource="useEdges" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="3" Page="0" DisplayName="Edge Amount" Name="edgeAmt" ChannelName="edgeAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Added on top of the Look" UIConditionSource="useDamage" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="3" Page="2" DisplayName="Extra Damage" Name="wearAmt" ChannelName="wearAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="100 = standard. Animate it to age the page" UIConditionSource="useAge" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="0" Page="2" DisplayName="Look Amount" Name="ageAmount" ChannelName="ageAmount" Type="float"></Uniform>
+      <Uniform Max="9999" Min="0" Default="1" Inc="1" Tooltip="Every number is a different sheet of paper" Row="2" Col="3" Page="1" DisplayName="Variation" Name="seed" ChannelName="seed" Type="int"></Uniform>
+      <Uniform Max="1000" Min="0" Default="0" Inc="1" Tooltip="In frames. 0 = never changes. 2 or 3 looks like stop motion" Row="3" Col="3" Page="1" DisplayName="New Sheet Every" Name="hold" ChannelName="hold" Type="int"></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Max="4" Min="0" Default="0" Inc="1" Tooltip="A bound page also shows the pages underneath" UIConditionSource="useMagazine" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="2" Page="1" DisplayName="Binding" Name="binding" ChannelName="binding" Type="int" ValueType="Popup">
+         <PopupEntry Title="Loose Page" Value="0"></PopupEntry>
+         <PopupEntry Title="Spine on Left" Value="1"></PopupEntry>
+         <PopupEntry Title="Spine on Right" Value="2"></PopupEntry>
+         <PopupEntry Title="Centre Spread" Value="3"></PopupEntry>
+         <PopupEntry Title="Centre Spread + Staples" Value="4"></PopupEntry>
+      </Uniform>
+      <Uniform Max="6" Min="0" Default="0" Inc="1" Tooltip="Start here: each one sets everything on this page for you" UIConditionSource="useAge" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="0" Page="2" DisplayName="Look" Name="ageLook" ChannelName="ageLook" Type="int" ValueType="Popup">
+         <PopupEntry Title="None" Value="0"></PopupEntry>
+         <PopupEntry Title="Attic" Value="1"></PopupEntry>
+         <PopupEntry Title="Sunny Window" Value="2"></PopupEntry>
+         <PopupEntry Title="Damp Basement" Value="3"></PopupEntry>
+         <PopupEntry Title="Well Read" Value="4"></PopupEntry>
+         <PopupEntry Title="Archive" Value="5"></PopupEntry>
+         <PopupEntry Title="Weathered" Value="6"></PopupEntry>
+      </Uniform>
+      <Uniform Default="False" Tooltip="Off returns the picture to its original size and position, filling the frame" Row="0" Col="3" Page="0" DisplayName="Enable Edges" Name="useEdges" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Only affects the two Magazine media" Row="0" Col="2" Page="1" DisplayName="Enable Magazine" Name="useMagazine" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Centre fold, crumpling and curled edges" Row="0" Col="1" Page="1" DisplayName="Enable Folds" Name="useFolds" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Scratches, creases and rips" Row="0" Col="3" Page="2" DisplayName="Enable Damage" Name="useDamage" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Master button for this whole page" Row="0" Col="0" Page="2" DisplayName="Enable Ageing" Name="useAge" Type="bool"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float32" Index="4">
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform ResDependent="None" Max="500.0" Min="0.0" Default="30.0" Inc="0.5" Tooltip="Unprinted border. 0 prints to the edge" UIConditionSource="useEdges" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="3" Page="0" DisplayName="White Border" Name="border" ChannelName="border" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="Colours out of line, ink bleed and patchy ink. 100 = standard" UIConditionSource="useInk" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="0" Page="1" DisplayName="Ink Flaws" Name="inkAmt" ChannelName="inkAmt" Type="float"></Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="Which inks are used" Row="1" Col="0" Page="0" DisplayName="Inks" Name="printMode" ChannelName="printMode" Type="int" ValueType="Popup">
+         <PopupEntry Title="Full Colour" Value="0"></PopupEntry>
+         <PopupEntry Title="Black Only" Value="1"></PopupEntry>
+         <PopupEntry Title="Black + Red" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform Max="9" Min="0" Default="0" Inc="1" Tooltip="The dot pattern that makes up the picture" UIConditionSource="useDots" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="1" Page="0" DisplayName="Pattern" Name="pattern" ChannelName="pattern" Type="int" ValueType="Popup">
+         <PopupEntry Title="Classic Newspaper" Value="0"></PopupEntry>
+         <PopupEntry Title="Round Dots" Value="1"></PopupEntry>
+         <PopupEntry Title="Hexagonal Dots" Value="2"></PopupEntry>
+         <PopupEntry Title="Blobs" Value="3"></PopupEntry>
+         <PopupEntry Title="Lines" Value="4"></PopupEntry>
+         <PopupEntry Title="Crosshatch" Value="5"></PopupEntry>
+         <PopupEntry Title="Rings" Value="6"></PopupEntry>
+         <PopupEntry Title="Sunflower" Value="7"></PopupEntry>
+         <PopupEntry Title="Stippling" Value="8"></PopupEntry>
+         <PopupEntry Title="Mezzotint" Value="9"></PopupEntry>
+      </Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Default="True" Tooltip="Off prints smooth tone with no dot pattern" Row="0" Col="1" Page="0" DisplayName="Enable Dots" Name="useDots" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="The imperfections of a real press" Row="0" Col="0" Page="1" DisplayName="Enable Ink Flaws" Name="useInk" Type="bool"></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float32" Index="5">
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass4"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="border"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="inkAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="printMode"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="pattern"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDots"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useInk"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float32" Index="6">
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass5"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="border"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="inkAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="printMode"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="pattern"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDots"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useInk"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float32" Index="7">
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass6"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="border"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="inkAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="printMode"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="pattern"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDots"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useInk"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Float16" Index="8">
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass2"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass7"></Uniform>
+      <Uniform Type="float" Name="pitch"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="border"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="inkAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="wearAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="ageAmount"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="printMode"><Duplicate></Duplicate></Uniform>
+      <Uniform Max="4" Min="1" Default="3" Inc="1" Tooltip="Use Draft while you work if playback is slow" Row="4" Col="3" Page="1" DisplayName="Quality" Name="quality" ChannelName="quality" Type="int" ValueType="Popup">
+         <PopupEntry Title="Draft" Value="1"></PopupEntry>
+         <PopupEntry Title="Good" Value="2"></PopupEntry>
+         <PopupEntry Title="High" Value="3"></PopupEntry>
+         <PopupEntry Title="Best" Value="4"></PopupEntry>
+      </Uniform>
+      <Uniform Type="int" Name="pattern"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="ageLook"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDots"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useInk"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDamage"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useAge"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Shader OutputBitDepth="Output" Index="9">
+      <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="Front" InputType="Front" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="front"><Duplicate></Duplicate></Uniform>
+      <Uniform Index="1" NoInput="Black" Tooltip="" DisplayName="Back" InputType="Back" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="back"></Uniform>
+      <Uniform Index="2" NoInput="White" Tooltip="" DisplayName="Reverse Side" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="reverse"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass3"></Uniform>
+      <Uniform Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="adsk_results_pass8"></Uniform>
+      <Uniform ResDependent="None" Max="3600.0" Min="-3600.0" Default="125.0" Inc="1.0" Tooltip="Direction the light comes from" UIConditionSource="useLight" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="1" Page="1" DisplayName="Light Angle" Name="lightAngle" ChannelName="lightAngle" Type="float"></Uniform>
+      <Uniform Type="float" Name="sizeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="rotAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="Light reflected in the page. 100 = standard" UIConditionSource="useMagazine" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="2" Page="1" DisplayName="Shine" Name="shineAmt" ChannelName="shineAmt" Type="float"></Uniform>
+      <Uniform Type="float" Name="inkAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform ResDependent="None" Max="100.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Brings back the colour and sharpness of the source, underneath the paper texture, ageing and light. 100 = no print look, only the paper effects" Row="3" Col="1" Page="0" DisplayName="Original Blend %" Name="originalAmt" ChannelName="originalAmt" Type="float"></Uniform>
+      <Uniform Type="float" Name="border"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="float" Name="wearAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Added on top of the Look" UIConditionSource="useFading" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="1" Page="2" DisplayName="Extra Yellowing" Name="yellowAmt" ChannelName="yellowAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Added on top of the Look" UIConditionSource="useStains" UIConditionValue="True" UIConditionType="Disable" Row="1" Col="2" Page="2" DisplayName="Extra Stains" Name="stainAmt" ChannelName="stainAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Added on top of the Look" UIConditionSource="useFading" UIConditionValue="True" UIConditionType="Disable" Row="2" Col="1" Page="2" DisplayName="Extra Ink Fading" Name="fadeAmt" ChannelName="fadeAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="0.0" Inc="1.0" Tooltip="Browns the paper and bleaches the ink on one side" UIConditionSource="useFading" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="1" Page="2" DisplayName="Extra Sun Damage" Name="sunAmt" ChannelName="sunAmt" Type="float"></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="100 = standard" UIConditionSource="useTexture" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="0" Page="1" DisplayName="Paper Texture" Name="textureAmt" ChannelName="textureAmt" Type="float"></Uniform>
+      <Uniform Type="float" Name="edgeAmt"><Duplicate></Duplicate></Uniform>
+      <Uniform ResDependent="None" Max="200.0" Min="0.0" Default="100.0" Inc="1.0" Tooltip="Shadow behind the sheet. 100 = standard" UIConditionSource="useLight" UIConditionValue="True" UIConditionType="Disable" Row="4" Col="1" Page="1" DisplayName="Shadow" Name="shadowAmt" ChannelName="shadowAmt" Type="float"></Uniform>
+      <Uniform Type="float" Name="ageAmount"><Duplicate></Duplicate></Uniform>
+      <Uniform Inc="0.01" Tooltip="Used by Solid Colour" Row="1" Col="3" Page="1" DisplayName="Colour" Name="bgColour" ChannelName="bgColour" ValueType="Colour" Type="vec3">
+         <SubUniform ResDependent="None" Max="1.0" Min="0.0" Default="0.2"></SubUniform>
+         <SubUniform ResDependent="None" Max="1.0" Min="0.0" Default="0.19"></SubUniform>
+         <SubUniform ResDependent="None" Max="1.0" Min="0.0" Default="0.18"></SubUniform>
+      </Uniform>
+      <Uniform Type="int" Name="seed"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="hold"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="treatment"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="colourSpace"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="int" Name="printMode"><Duplicate></Duplicate></Uniform>
+      <Uniform Max="2" Min="0" Default="1" Inc="1" Tooltip="What sits behind the sheet" Row="0" Col="3" Page="1" DisplayName="Background" Name="bgMode" ChannelName="bgMode" Type="int" ValueType="Popup">
+         <PopupEntry Title="Back Input" Value="0"></PopupEntry>
+         <PopupEntry Title="Solid Colour" Value="1"></PopupEntry>
+         <PopupEntry Title="None (Premultiplied)" Value="2"></PopupEntry>
+      </Uniform>
+      <Uniform Type="int" Name="binding"><Duplicate></Duplicate></Uniform>
+      <Uniform Max="9999" Min="0" Default="1" Inc="1" Tooltip="Every number puts the stains, mug and sunlight somewhere new" UIConditionSource="useAge" UIConditionValue="True" UIConditionType="Disable" Row="3" Col="0" Page="2" DisplayName="Move Stains" Name="stainSeed" ChannelName="stainSeed" Type="int"></Uniform>
+      <Uniform Type="int" Name="ageLook"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useEdges"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useMagazine"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useInk"><Duplicate></Duplicate></Uniform>
+      <Uniform Type="bool" Name="useDamage"><Duplicate></Duplicate></Uniform>
+      <Uniform Default="True" Tooltip="Yellowed paper and faded ink" Row="0" Col="1" Page="2" DisplayName="Enable Fading" Name="useFading" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Age spots, water, coffee and finger marks" Row="0" Col="2" Page="2" DisplayName="Enable Stains" Name="useStains" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Paper grain, flecks and print showing through" Row="2" Col="0" Page="1" DisplayName="Enable Texture" Name="useTexture" Type="bool"></Uniform>
+      <Uniform Default="True" Tooltip="Shading on the paper and its shadow" Row="2" Col="1" Page="1" DisplayName="Enable Lighting" Name="useLight" Type="bool"></Uniform>
+      <Uniform Type="bool" Name="useAge"><Duplicate></Duplicate></Uniform>
+   </Shader>
+   <Page Name="Print" Page="0">
+      <Col Name="Media" Col="0" Page="0"></Col>
+      <Col Name="Dots" Col="1" Page="0"></Col>
+      <Col Name="Picture" Col="2" Page="0"></Col>
+      <Col Name="Edges" Col="3" Page="0"></Col>
+   </Page>
+   <Page Name="Paper" Page="1">
+      <Col Name="Ink + Texture" Col="0" Page="1"></Col>
+      <Col Name="Folds + Light" Col="1" Page="1"></Col>
+      <Col Name="Magazine" Col="2" Page="1"></Col>
+      <Col Name="Scene" Col="3" Page="1"></Col>
+   </Page>
+   <Page Name="Age" Page="2">
+      <Col Name="Look" Col="0" Page="2"></Col>
+      <Col Name="Fading" Col="1" Page="2"></Col>
+      <Col Name="Stains" Col="2" Page="2"></Col>
+      <Col Name="Damage" Col="3" Page="2"></Col>
+   </Page>
+</ShaderNodePreset>

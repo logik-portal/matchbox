@@ -4,7 +4,7 @@
 // out.a   = blur radius / max radius
 
 uniform sampler2D front;
-uniform sampler2D matte;                 // blur gradient: white = full blur
+uniform sampler2D depth;                 // depth matte: white = full blur, black = sharp
 uniform float adsk_result_w, adsk_result_h;
 uniform float adsk_time;
 
@@ -37,7 +37,7 @@ float hash12(vec2 p) {
     p3 += dot(p3, p3.yzx + 33.33);
     return fract((p3.x + p3.y) * p3.z);
 }
-float noise1(float x) {
+float vnoise1(float x) {
     float i = floor(x); float f = fract(x);
     f = f * f * (3.0 - 2.0 * f);
     return mix(hash11(i), hash11(i + 1.0), f);
@@ -50,13 +50,13 @@ float twinkleGain(vec2 cell, float T) {
     float hb = hash12(cell * 0.71 + seed * 9.0 + 2.7);
     float rate  = mix(0.55, 1.7, hp);
     float tt    = T * rate + hk * 97.0;
-    float flick = 0.6 * noise1(tt * 3.1) + 0.4 * noise1(tt * 7.7 + 13.0);
+    float flick = 0.6 * vnoise1(tt * 3.1) + 0.4 * vnoise1(tt * 7.7 + 13.0);
     float g     = mix(1.0, 0.25 + 1.5 * flick, shimmerAmount);
-    float bn    = noise1(T * rate * 0.45 + hb * 61.0);
+    float bn    = vnoise1(T * rate * 0.45 + hb * 61.0);
     float thr   = blinkAmount * 0.75 * hash12(cell + 9.13);
     float gate  = smoothstep(thr - 0.03, thr + 0.03, bn);
     g *= mix(0.02, 1.0, gate);
-    g += pow(noise1(tt * 11.0 + 41.0), 10.0) * sparkleAmount * 6.0 * gate;
+    g += pow(vnoise1(tt * 11.0 + 41.0), 10.0) * sparkleAmount * 6.0 * gate;
     return g;
 }
 
@@ -66,7 +66,7 @@ void main() {
     vec3 c   = texture2D(front, uv).rgb;
 
     // ---- blur radius from the gradient
-    float m = clamp(texture2D(matte, uv).r, 0.0, 1.0);
+    float m = clamp(texture2D(depth, uv).r, 0.0, 1.0);
     if (invertMatte) m = 1.0 - m;
     m = pow(m, max(matteGamma, 0.01));
     m *= max(blurAmount / 100.0, 0.0);

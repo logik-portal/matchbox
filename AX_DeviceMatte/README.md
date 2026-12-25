@@ -2,7 +2,7 @@
 
 ## Description
 
-Device matte setup. Questions at hello@andrearevalo.com
+Device matte with options for 2 cameras, notch and dynamic island. Questions and suggestions at hello@andrearevalo.com
 
 ## Flame Requirements
 

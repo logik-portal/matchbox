@@ -9,6 +9,7 @@ uniform float notch_w, notch_h, notch_round;
 uniform float island_w, island_h, island_gap;
 uniform int top_edge, output_mode, edge_mode;
 uniform float tf_scale, tf_x, tf_y;
+uniform float alpha_w, alpha_h;
 
 float roundBox(vec2 p, vec2 halfSize, float r)
 {
@@ -27,14 +28,19 @@ void main()
     vec2 p = (gl_FragCoord.xy - 0.5 * res - off) / s;
     float unit = min(res.x, res.y) * 0.01;   // 1% of the short side
 
-    float d = roundBox(p, 0.5 * res - inset * unit, radius * unit);
+    // final step: resize only the rectangle. Radii and cutouts keep their size,
+    // so corners stay circular and the front is never stretched.
+    vec2 sc = max(vec2(alpha_w, alpha_h) * 0.01, 0.0001);
+    float d = roundBox(p, (0.5 * res - inset * unit) * sc, radius * unit);
 
     // turn coordinates so cutouts can sit on any edge
     vec2 q = p, size = res;
     if (top_edge == 1) { q = vec2(p.y, -p.x); size = res.yx; }
     else if (top_edge == 2) { q = vec2(-p.y, p.x); size = res.yx; }
     else if (top_edge == 3) { q = -p; }
-    float top = 0.5 * size.y - inset * unit;
+    vec2 sq = (top_edge == 1 || top_edge == 2) ? sc.yx : sc;
+    size *= sq;
+    float top = 0.5 * size.y - inset * unit * sq.y;
 
     float cut = 1000000.0;
     if (use_hole) {
